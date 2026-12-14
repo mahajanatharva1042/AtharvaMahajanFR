@@ -8,7 +8,7 @@ import { ExternalLinkIcon, GitHubIcon } from "../icons";
 
 export function OpenSource() {
   const { data: githubStats } = useFetch<{ followers: number }>(
-    "/api/github-stats"
+    "/api/github-stats",
   );
 
   const repos = projects.slice(0, 4);

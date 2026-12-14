@@ -17,7 +17,9 @@ import * as THREE from "three";
 const args = process.argv.slice(2);
 const file = args[0];
 if (!file) {
-  console.error("usage: node scripts/inspect-glb.mjs <file.glb> [--probe rx ry rz scale [px py pz]]");
+  console.error(
+    "usage: node scripts/inspect-glb.mjs <file.glb> [--probe rx ry rz scale [px py pz]]",
+  );
   process.exit(1);
 }
 
@@ -57,7 +59,11 @@ function decodePosition(accessorIndex) {
   const out = [];
   for (let i = 0; i < count; i++) {
     const o = byteOffset + i * stride;
-    out.push([bin.readFloatLE(o), bin.readFloatLE(o + 4), bin.readFloatLE(o + 8)]);
+    out.push([
+      bin.readFloatLE(o),
+      bin.readFloatLE(o + 4),
+      bin.readFloatLE(o + 8),
+    ]);
   }
   return out;
 }
@@ -70,7 +76,7 @@ function walk(nodes, index, parent, depth, out) {
   const local = new THREE.Matrix4().compose(
     new THREE.Vector3(...(node.translation ?? [0, 0, 0])),
     new THREE.Quaternion().fromArray(node.rotation ?? [0, 0, 0, 1]),
-    new THREE.Vector3(...(node.scale ?? [1, 1, 1]))
+    new THREE.Vector3(...(node.scale ?? [1, 1, 1])),
   );
   const world = new THREE.Matrix4().multiplyMatrices(parent, local);
 
@@ -104,7 +110,7 @@ if (probeMode) {
   APPLY.compose(
     new THREE.Vector3(PX, PY, PZ),
     new THREE.Quaternion().setFromEuler(new THREE.Euler(RX, RY, RZ, "XYZ")),
-    new THREE.Vector3(SC, SC, SC)
+    new THREE.Vector3(SC, SC, SC),
   );
 } else {
   APPLY.identity();
@@ -114,8 +120,15 @@ const scene = json.scenes[json.scene ?? 0];
 const nodes = [];
 for (const root of scene.nodes) walk(json.nodes, root, APPLY, 0, nodes);
 
-console.log(`== ${file} ==` + (probeMode ? `  probe rx=${RX} ry=${RY} rz=${RZ} scale=${SC} pos=(${PX},${PY},${PZ})` : ""));
-console.log(`nodes=${json.nodes.length} meshes=${json.meshes.length} materials=${json.materials?.length ?? 0}`);
+console.log(
+  `== ${file} ==` +
+    (probeMode
+      ? `  probe rx=${RX} ry=${RY} rz=${RZ} scale=${SC} pos=(${PX},${PY},${PZ})`
+      : ""),
+);
+console.log(
+  `nodes=${json.nodes.length} meshes=${json.meshes.length} materials=${json.materials?.length ?? 0}`,
+);
 const all = nodes.reduce(
   (a, n) => ({
     min: [0, 1, 2].map((k) => Math.min(a.min[k], n.min[k])),
@@ -124,9 +137,11 @@ const all = nodes.reduce(
   {
     min: [Infinity, Infinity, Infinity],
     max: [-Infinity, -Infinity, -Infinity],
-  }
+  },
 );
-console.log(`SCENE bounds min=[${all.min.map((v) => v.toFixed(3)).join(", ")}] max=[${all.max.map((v) => v.toFixed(3)).join(", ")}] size=[${all.max.map((v, k) => +(v - all.min[k]).toFixed(3)).join(", ")}]`);
+console.log(
+  `SCENE bounds min=[${all.min.map((v) => v.toFixed(3)).join(", ")}] max=[${all.max.map((v) => v.toFixed(3)).join(", ")}] size=[${all.max.map((v, k) => +(v - all.min[k]).toFixed(3)).join(", ")}]`,
+);
 
 const tops = nodes
   .filter((n) => n.size[1] > 0.001 && n.max[1] > all.max[1] - 1.5)
@@ -135,11 +150,13 @@ if (tops.length) {
   console.log("TOP parts (max.y near scene max):");
   for (const n of tops.slice(0, 6)) {
     const area = (n.size[0] * n.size[2]).toFixed(3);
-    console.log(`  ${n.name}: top y=${n.max[1].toFixed(3)} size=[${n.size.join(", ")}] xyArea=${area}`);
+    console.log(
+      `  ${n.name}: top y=${n.max[1].toFixed(3)} size=[${n.size.join(", ")}] xyArea=${area}`,
+    );
   }
 }
 for (const n of nodes) {
   console.log(
-    `  - ${n.name}  min=[${n.min.join(", ")}] max=[${n.max.join(", ")}] size=[${n.size.join(", ")}]`
+    `  - ${n.name}  min=[${n.min.join(", ")}] max=[${n.max.join(", ")}] size=[${n.size.join(", ")}]`,
   );
 }

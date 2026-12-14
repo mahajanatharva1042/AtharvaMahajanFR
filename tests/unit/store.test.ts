@@ -1,5 +1,11 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { useUIStore, useCameraStore, POS, LOOK, type NavTarget } from "@/components/3d/store";
+import {
+  useUIStore,
+  useCameraStore,
+  POS,
+  LOOK,
+  type NavTarget,
+} from "@/components/3d/store";
 import { DEVICE_SOUND_POS } from "@/components/3d/sound";
 
 const NAV_TARGETS: NavTarget[] = [
@@ -49,21 +55,21 @@ describe("UT-04 · store device navigation", () => {
   });
 
   it("openDevice without a tab keeps existing tabs", () => {
-useUIStore.getState().openDevice("tv", "hackathons");
-  useUIStore.getState().openDevice("phone");
-  const s = useUIStore.getState();
+    useUIStore.getState().openDevice("tv", "hackathons");
+    useUIStore.getState().openDevice("phone");
+    const s = useUIStore.getState();
     expect(s.target).toBe("phone");
     expect(s.tvTab).toBe("hackathons");
   });
 
   it("is blocked while moving (unless reducedMotion)", () => {
-useUIStore.setState({ isMoving: true });
-  useUIStore.getState().openDevice("tv");
-  expect(useUIStore.getState().target).toBe("door");
+    useUIStore.setState({ isMoving: true });
+    useUIStore.getState().openDevice("tv");
+    expect(useUIStore.getState().target).toBe("door");
 
-  useUIStore.setState({ isMoving: true, reducedMotion: true });
-  useUIStore.getState().openDevice("tv");
-  expect(useUIStore.getState().target).toBe("tv");
+    useUIStore.setState({ isMoving: true, reducedMotion: true });
+    useUIStore.getState().openDevice("tv");
+    expect(useUIStore.getState().target).toBe("tv");
   });
 });
 

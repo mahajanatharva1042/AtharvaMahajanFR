@@ -7,15 +7,32 @@ import { TOUCH, Vector3 } from "three";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import { useUIStore, LOOK } from "./store";
 
-export const freeControlsRef: { current: OrbitControlsImpl | null } = { current: null };
+export const freeControlsRef: { current: OrbitControlsImpl | null } = {
+  current: null,
+};
 
-const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
+const clamp = (v: number, min: number, max: number) =>
+  Math.min(max, Math.max(min, v));
 const offset = new Vector3();
 
 // Room interior: walls at x ±4.95 (5.05±0.1), back wall z -8.95 (-9.05+0.1),
 // door plane z 0.05, floor y 0.05 (0.1 thick), ceiling y 6.0 (6.05-0.1).
-const CAM_BOUNDS = { minX: -4.85, maxX: 4.85, minY: 0.35, maxY: 5.5, minZ: -8.75, maxZ: 0.05 };
-const TARGET_BOUNDS = { minX: -4.8, maxX: 4.8, minY: 0.3, maxY: 5.2, minZ: -8.7, maxZ: 0.0 };
+const CAM_BOUNDS = {
+  minX: -4.85,
+  maxX: 4.85,
+  minY: 0.35,
+  maxY: 5.5,
+  minZ: -8.75,
+  maxZ: 0.05,
+};
+const TARGET_BOUNDS = {
+  minX: -4.8,
+  maxX: 4.8,
+  minY: 0.3,
+  maxY: 5.2,
+  minZ: -8.7,
+  maxZ: 0.0,
+};
 
 export function FreeCam() {
   const freeCam = useUIStore((s) => s.freeCam);
@@ -49,9 +66,21 @@ export function FreeCam() {
 
     offset.copy(p).sub(c.target);
     c.target.set(
-      clamp(clamp(p.x, CAM_BOUNDS.minX, CAM_BOUNDS.maxX) - offset.x, TARGET_BOUNDS.minX, TARGET_BOUNDS.maxX),
-      clamp(clamp(p.y, CAM_BOUNDS.minY, CAM_BOUNDS.maxY) - offset.y, TARGET_BOUNDS.minY, TARGET_BOUNDS.maxY),
-      clamp(clamp(p.z, CAM_BOUNDS.minZ, CAM_BOUNDS.maxZ) - offset.z, TARGET_BOUNDS.minZ, TARGET_BOUNDS.maxZ)
+      clamp(
+        clamp(p.x, CAM_BOUNDS.minX, CAM_BOUNDS.maxX) - offset.x,
+        TARGET_BOUNDS.minX,
+        TARGET_BOUNDS.maxX,
+      ),
+      clamp(
+        clamp(p.y, CAM_BOUNDS.minY, CAM_BOUNDS.maxY) - offset.y,
+        TARGET_BOUNDS.minY,
+        TARGET_BOUNDS.maxY,
+      ),
+      clamp(
+        clamp(p.z, CAM_BOUNDS.minZ, CAM_BOUNDS.maxZ) - offset.z,
+        TARGET_BOUNDS.minZ,
+        TARGET_BOUNDS.maxZ,
+      ),
     );
     p.set(c.target.x + offset.x, c.target.y + offset.y, c.target.z + offset.z);
   }, -1);

@@ -4,14 +4,7 @@ import { create } from "zustand";
 import { playTone, playPositionalTone, DEVICE_SOUND_POS } from "./sound";
 
 export type NavTarget =
-  | "door"
-  | "entry"
-  | "wall"
-  | "laptop"
-  | "tablet"
-  | "phone"
-  | "tv"
-  | "overview";
+  "door" | "entry" | "wall" | "laptop" | "tablet" | "phone" | "tv" | "overview";
 
 export type DeviceId = "laptop" | "tablet" | "phone" | "tv";
 
@@ -19,7 +12,8 @@ export type LaptopTab = "home" | "skills" | "certifications";
 
 export type TabletTab = "projects" | "journey";
 
-export type TvTab = "hackathons" | "achievements" | "experience" | "open-source" | "certs";
+export type TvTab =
+  "hackathons" | "achievements" | "experience" | "open-source" | "certs";
 
 interface CameraState {
   targetCameraPosition: [number, number, number];
@@ -139,7 +133,8 @@ export const useUIStore = create<UIState>((set, get) => ({
   },
 
   navigateTab: (device, tab) => {
-    if (get().soundOn) playPositionalTone(600, 0.035, 0.025, DEVICE_SOUND_POS[device]);
+    if (get().soundOn)
+      playPositionalTone(600, 0.035, 0.025, DEVICE_SOUND_POS[device]);
     set((state) => ({
       lastInteraction: Date.now(),
       laptopTab: device === "laptop" ? (tab as LaptopTab) : state.laptopTab,
@@ -150,7 +145,8 @@ export const useUIStore = create<UIState>((set, get) => ({
 
   openDevice: (device, tab) => {
     if (get().isMoving && !get().reducedMotion) return;
-    if (get().soundOn) playPositionalTone(680, 0.05, 0.035, DEVICE_SOUND_POS[device]);
+    if (get().soundOn)
+      playPositionalTone(680, 0.05, 0.035, DEVICE_SOUND_POS[device]);
     const target = device as NavTarget;
     set((state) => ({
       target,
@@ -160,15 +156,22 @@ export const useUIStore = create<UIState>((set, get) => ({
       freeCam: false,
       targetCameraPosition: POS[target] || state.targetCameraPosition,
       targetLookAt: LOOK[target] || state.targetLookAt,
-      laptopTab: device === "laptop" && tab ? (tab as LaptopTab) : state.laptopTab,
-      tabletTab: device === "tablet" && tab ? (tab as TabletTab) : state.tabletTab,
+      laptopTab:
+        device === "laptop" && tab ? (tab as LaptopTab) : state.laptopTab,
+      tabletTab:
+        device === "tablet" && tab ? (tab as TabletTab) : state.tabletTab,
       tvTab: device === "tv" && tab ? (tab as TvTab) : state.tvTab,
     }));
   },
 
   closePanels: () => {
     if (get().soundOn) playTone(420, 0.03);
-    set({ activeDevice: null, settingsOpen: false, lastInteraction: Date.now(), tvFullscreen: false });
+    set({
+      activeDevice: null,
+      settingsOpen: false,
+      lastInteraction: Date.now(),
+      tvFullscreen: false,
+    });
   },
 
   setTvFullscreen: (value) => {

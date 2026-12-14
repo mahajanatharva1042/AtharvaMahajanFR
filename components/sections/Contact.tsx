@@ -5,12 +5,7 @@ import type { FormEvent } from "react";
 import { profile } from "@/lib/data";
 import { Reveal } from "../Reveal";
 import { SectionHeading } from "../SectionHeading";
-import {
-  GitHubIcon,
-  MailIcon,
-  MapPinIcon,
-  XIcon,
-} from "../icons";
+import { GitHubIcon, MailIcon, MapPinIcon, XIcon } from "../icons";
 
 type Status = { type: "idle" | "loading" | "success" | "error"; text: string };
 
@@ -28,7 +23,10 @@ export function Contact() {
     event.preventDefault();
     if (honeypot) {
       // Silent discard for bots
-      setStatus({ type: "success", text: "Message sent! I will get back to you soon." });
+      setStatus({
+        type: "success",
+        text: "Message sent! I will get back to you soon.",
+      });
       return;
     }
 
@@ -144,8 +142,8 @@ export function Contact() {
               </div>
 
               <p className="mt-auto text-sm text-muted">
-              Available full-time for freelance projects & collaborations
-            </p>
+                Available full-time for freelance projects & collaborations
+              </p>
             </div>
           </Reveal>
 
@@ -218,7 +216,11 @@ export function Contact() {
               </button>
 
               {status.type === "success" && (
-                <p role="status" aria-live="polite" className="text-sm font-semibold text-accent">
+                <p
+                  role="status"
+                  aria-live="polite"
+                  className="text-sm font-semibold text-accent"
+                >
                   {status.text}
                 </p>
               )}

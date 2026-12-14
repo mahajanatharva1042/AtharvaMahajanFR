@@ -1,9 +1,5 @@
 import { NextResponse } from "next/server";
-import {
-  getCertifications,
-  getEducation,
-  getSkillGroups,
-} from "@/lib/data";
+import { getCertifications, getEducation, getSkillGroups } from "@/lib/data";
 
 export async function GET() {
   return NextResponse.json({

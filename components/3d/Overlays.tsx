@@ -35,7 +35,9 @@ function Toggle({
       onClick={() => onChange(!checked)}
       className="flex w-full items-center justify-between rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-left transition-colors hover:border-[#ffd700]/40"
     >
-      <span className="font-mono text-[10px] tracking-[0.2em] text-[#c9c6d0]">{label}</span>
+      <span className="font-mono text-[10px] tracking-[0.2em] text-[#c9c6d0]">
+        {label}
+      </span>
       <span
         className={`relative h-4 w-8 rounded-full transition-colors ${
           checked ? "bg-[#ffd700]" : "bg-white/15"
@@ -111,7 +113,9 @@ export function LandingOverlay() {
             EXPLORE <span>→</span>
           </button>
         )}
-        <p className="mt-4 font-mono text-[9px] tracking-[0.2em] text-white/40">Scroll • Click • Drag</p>
+        <p className="mt-4 font-mono text-[9px] tracking-[0.2em] text-white/40">
+          Scroll • Click • Drag
+        </p>
       </div>
     </div>
   );
@@ -173,7 +177,10 @@ export function QuickNav() {
 
   if (loading || activeDevice !== null) return null;
 
-  const stations: { id: "door" | "entry" | "overview" | "laptop" | "tablet" | "phone" | "tv"; label: string }[] = [
+  const stations: {
+    id: "door" | "entry" | "overview" | "laptop" | "tablet" | "phone" | "tv";
+    label: string;
+  }[] = [
     { id: "door", label: "DOOR" },
     { id: "entry", label: "ROOM" },
     { id: "overview", label: "OVERVIEW" },
@@ -199,7 +206,9 @@ export function QuickNav() {
               }
             }}
             className={`rounded-full px-3 py-1.5 font-mono text-[9px] font-bold tracking-[0.12em] transition-all ${
-              isActive ? "bg-white text-black" : "text-white/60 hover:text-white"
+              isActive
+                ? "bg-white text-black"
+                : "text-white/60 hover:text-white"
             }`}
           >
             {s.label}
@@ -265,7 +274,9 @@ export function SettingsModal() {
         onClick={(e) => e.stopPropagation()}
       >
         <div className="mb-3 flex items-center justify-between">
-          <span className="font-mono text-[10px] tracking-[0.3em] text-[#ffd700]">SETTINGS</span>
+          <span className="font-mono text-[10px] tracking-[0.3em] text-[#ffd700]">
+            SETTINGS
+          </span>
           <button
             onClick={() => setSettingsOpen(false)}
             className="text-[#8f8c99] hover:text-white"
@@ -276,8 +287,16 @@ export function SettingsModal() {
         </div>
         <div className="space-y-2">
           <Toggle label="SOUND" checked={soundOn} onChange={setSound} />
-          <Toggle label="GOLD DUST" checked={particlesOn} onChange={setParticles} />
-          <Toggle label="REDUCED MOTION" checked={reducedMotion} onChange={setReducedMotion} />
+          <Toggle
+            label="GOLD DUST"
+            checked={particlesOn}
+            onChange={setParticles}
+          />
+          <Toggle
+            label="REDUCED MOTION"
+            checked={reducedMotion}
+            onChange={setReducedMotion}
+          />
         </div>
         <p className="mt-3 text-center font-mono text-[8px] leading-relaxed tracking-wide text-[#5f5c69]">
           CAMERA DRIFT, DUST & AMBIENT TONES
@@ -301,19 +320,34 @@ export function TvFullscreenOverlay() {
       onClick={() => setTvFullscreen(false)}
     >
       <div className="absolute top-4 right-4 flex items-center gap-2">
-        <span className="font-mono text-[11px] tracking-[0.2em] text-[#7dd3fc]">PRESS ESC OR CLICK TO EXIT</span>
+        <span className="font-mono text-[11px] tracking-[0.2em] text-[#7dd3fc]">
+          PRESS ESC OR CLICK TO EXIT
+        </span>
         <button
           onClick={() => setTvFullscreen(false)}
           className="rounded-full bg-white/10 p-2 text-[#ffd700] transition-colors hover:bg-white/20"
           aria-label="Exit fullscreen"
         >
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
             <line x1="18" y1="6" x2="6" y2="18" />
             <line x1="6" y1="6" x2="18" y2="18" />
           </svg>
         </button>
       </div>
-      <div onClick={(e) => e.stopPropagation()} style={{ transform: "scale(1.8)" }} className="shadow-2xl">
+      <div
+        onClick={(e) => e.stopPropagation()}
+        style={{ transform: "scale(1.8)" }}
+        className="shadow-2xl"
+      >
         <TvScreen fullscreen />
       </div>
     </div>

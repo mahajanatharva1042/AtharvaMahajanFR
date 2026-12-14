@@ -31,7 +31,14 @@ export function Dust() {
       const speed = 0.12 + rand() * 0.25;
       const phase = rand() * Math.PI * 2;
       const sway = 0.2 + rand() * 0.6;
-      return { position: [x, y, z] as const, size, speed, phase, sway, seed: i };
+      return {
+        position: [x, y, z] as const,
+        size,
+        speed,
+        phase,
+        sway,
+        seed: i,
+      };
     });
   }, []);
 
@@ -43,9 +50,11 @@ export function Dust() {
       if (!p) continue;
       const bob = Math.sin(t * p.speed + p.phase) * p.sway * 0.02;
       const py = p.position[1] + Math.sin(t * p.speed * 0.6 + p.phase) * 0.14;
-      const px = p.position[0] + Math.sin(t * p.speed + p.phase * 2) * 0.22 + bob;
+      const px =
+        p.position[0] + Math.sin(t * p.speed + p.phase * 2) * 0.22 + bob;
       const pz = p.position[2] + Math.cos(t * p.speed * 0.8 + p.phase) * 0.18;
-      const twinkle = 0.4 + (Math.sin(t * p.speed * 2 + p.seed * 1.7) * 0.5 + 0.5) * 0.6;
+      const twinkle =
+        0.4 + (Math.sin(t * p.speed * 2 + p.seed * 1.7) * 0.5 + 0.5) * 0.6;
 
       dummy.position.set(px, py, pz);
       dummy.scale.setScalar(p.size * twinkle);
@@ -58,7 +67,11 @@ export function Dust() {
   if (!particlesOn || reducedMotion) return null;
 
   return (
-    <instancedMesh ref={meshRef} args={[undefined, undefined, COUNT]} frustumCulled={false}>
+    <instancedMesh
+      ref={meshRef}
+      args={[undefined, undefined, COUNT]}
+      frustumCulled={false}
+    >
       <sphereGeometry args={[1, 8, 8]} />
       <meshBasicMaterial
         color="#ffd700"

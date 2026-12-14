@@ -171,7 +171,12 @@ export function Sidebar() {
   return (
     <div className="fixed left-3 top-1/2 z-[60] hidden -translate-y-1/2 flex-col items-center gap-2 sm:flex">
       <div className="flex flex-col gap-1 rounded-2xl border border-white/10 bg-black/60 p-1.5 backdrop-blur-xl">
-        <Link href="/" aria-label="Home" title="Portfolio" className="flex justify-center">
+        <Link
+          href="/"
+          aria-label="Home"
+          title="Portfolio"
+          className="flex justify-center"
+        >
           <SpLogo size="sm" />
         </Link>
 
@@ -191,7 +196,9 @@ export function Sidebar() {
               }`}
             >
               <Icon name={item.icon} />
-              <span className="hidden lg:inline font-mono text-[10px] font-bold tracking-[0.15em]">{item.label}</span>
+              <span className="hidden lg:inline font-mono text-[10px] font-bold tracking-[0.15em]">
+                {item.label}
+              </span>
             </button>
           ))}
         </nav>
@@ -209,7 +216,9 @@ export function Sidebar() {
           }`}
         >
           <Icon name="settings" />
-          <span className="hidden lg:inline font-mono text-[10px] tracking-[0.15em]">SETTINGS</span>
+          <span className="hidden lg:inline font-mono text-[10px] tracking-[0.15em]">
+            SETTINGS
+          </span>
         </button>
       </div>
 

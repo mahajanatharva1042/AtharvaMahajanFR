@@ -2,10 +2,7 @@
   "ci": {
     "collect": {
       "startServerCommand": "PORT=3223 npx next start",
-      "url": [
-        "http://localhost:3223/",
-        "http://localhost:3223/3d"
-      ],
+      "url": ["http://localhost:3223/", "http://localhost:3223/3d"],
       "numberOfRuns": 1
     },
     "assert": {

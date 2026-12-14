@@ -19,7 +19,7 @@ export function VisitTracker() {
     if (navigator.sendBeacon) {
       navigator.sendBeacon(
         "/api/visits",
-        new Blob([payload], { type: "application/json" })
+        new Blob([payload], { type: "application/json" }),
       );
     } else {
       fetch("/api/visits", {

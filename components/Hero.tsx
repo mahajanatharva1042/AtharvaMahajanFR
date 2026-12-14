@@ -1,7 +1,12 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "framer-motion";
 import { animate, stagger } from "animejs";
 import { useFetch } from "@/lib/useFetch";
 import { stats, profile } from "@/lib/data";
@@ -11,7 +16,7 @@ import { AnimeGrid } from "./AnimeGrid";
 
 export function Hero() {
   const { data: githubStats } = useFetch<{ followers: number }>(
-    "/api/github-stats"
+    "/api/github-stats",
   );
 
   const nameRef = useRef<HTMLHeadingElement>(null);
@@ -33,13 +38,16 @@ export function Hero() {
         (el as HTMLElement).style.opacity = "1";
       });
     }, 1200);
-    (animate as unknown as (a: unknown, b: unknown) => { then?: unknown })(letters, {
-      y: ["110%", "0%"],
-      opacity: [0, 1],
-      duration: 700,
-      delay: stagger(28, { from: "first" }),
-      ease: "outExpo",
-    });
+    (animate as unknown as (a: unknown, b: unknown) => { then?: unknown })(
+      letters,
+      {
+        y: ["110%", "0%"],
+        opacity: [0, 1],
+        duration: 700,
+        delay: stagger(28, { from: "first" }),
+        ease: "outExpo",
+      },
+    );
     const sub = document.querySelectorAll(".hero-sub");
     (animate as unknown as (a: unknown, b: unknown) => unknown)(sub, {
       y: [16, 0],
@@ -95,14 +103,17 @@ export function Hero() {
             <React.Fragment key={wordIdx}>
               <span className="inline-block whitespace-nowrap break-keep [word-break:keep-all] [overflow-wrap:normal]">
                 {word.split("").map((char, charIdx) => (
-                  <span key={`${wordIdx}-${charIdx}`} className="hero-letter inline-block overflow-hidden">
-                    <span className="inline-block">
-                      {char}
-                    </span>
+                  <span
+                    key={`${wordIdx}-${charIdx}`}
+                    className="hero-letter inline-block overflow-hidden"
+                  >
+                    <span className="inline-block">{char}</span>
                   </span>
                 ))}
               </span>
-              {wordIdx < profile.name.split(" ").length - 1 && <span className="inline-block w-[0.3em]">&nbsp;</span>}
+              {wordIdx < profile.name.split(" ").length - 1 && (
+                <span className="inline-block w-[0.3em]">&nbsp;</span>
+              )}
             </React.Fragment>
           ))}
         </motion.h1>
@@ -122,9 +133,10 @@ export function Hero() {
           transition={{ duration: 0.4 }}
           className="hero-sub mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg"
         >
-          Full-time freelance hardware {"&"} backend developer. I build real-time
-          graphics and GPU systems in C++ — Vulkan, DirectX 12, compute shaders —
-          and the Python backends that serve ML at the edge and in the cloud.
+          Full-time freelance hardware {"&"} backend developer. I build
+          real-time graphics and GPU systems in C++ — Vulkan, DirectX 12,
+          compute shaders — and the Python backends that serve ML at the edge
+          and in the cloud.
         </motion.p>
 
         <motion.div
@@ -194,7 +206,7 @@ export function Hero() {
                 <CountUp
                   value={
                     stat.label === "GitHub Followers"
-                      ? githubStats?.followers ?? stat.value
+                      ? (githubStats?.followers ?? stat.value)
                       : stat.value
                   }
                   suffix={stat.suffix}

@@ -13,15 +13,23 @@ export function CustomCursor() {
   const cursorY = useMotionValue(-100);
 
   // Snappy follow - high stiffness, low mass = minimal lag
-  const springConfig = { damping: 22, stiffness: 900, mass: 0.12, restDelta: 0.001 };
+  const springConfig = {
+    damping: 22,
+    stiffness: 900,
+    mass: 0.12,
+    restDelta: 0.001,
+  };
   const smoothX = useSpring(cursorX, springConfig);
   const smoothY = useSpring(cursorY, springConfig);
 
   useLayoutEffect(() => {
     const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
+      "(prefers-reduced-motion: reduce)",
     ).matches;
-    if (prefersReducedMotion || window.matchMedia("(pointer: coarse)").matches) {
+    if (
+      prefersReducedMotion ||
+      window.matchMedia("(pointer: coarse)").matches
+    ) {
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setIsTouch(true);
       return;
@@ -42,7 +50,9 @@ export function CustomCursor() {
       });
       setIsVisible(true);
       const target = e.target as HTMLElement;
-      const isClickable = !!target.closest("a, button, [role='button'], input, textarea, select, .neo-raised, .neo-pressed");
+      const isClickable = !!target.closest(
+        "a, button, [role='button'], input, textarea, select, .neo-raised, .neo-pressed",
+      );
       setIsPointer(isClickable);
     };
 
@@ -78,7 +88,9 @@ export function CustomCursor() {
         animate={{
           scale: isPointer ? 1.5 : 1,
           opacity: isVisible ? 1 : 0,
-          backgroundColor: isPointer ? "rgba(255, 215, 0, 0.12)" : "rgba(255, 215, 0, 0)",
+          backgroundColor: isPointer
+            ? "rgba(255, 215, 0, 0.12)"
+            : "rgba(255, 215, 0, 0)",
         }}
         transition={{ type: "spring", stiffness: 500, damping: 18, mass: 0.15 }}
       >

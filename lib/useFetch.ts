@@ -29,7 +29,10 @@ export function useFetch<T>(url: string | null): FetchState<T> {
         if (!cancelled) setData(result);
       })
       .catch((err: unknown) => {
-        if (cancelled || (err instanceof DOMException && err.name === "AbortError")) {
+        if (
+          cancelled ||
+          (err instanceof DOMException && err.name === "AbortError")
+        ) {
           return;
         }
         setError(err instanceof Error ? err.message : "Unknown error");

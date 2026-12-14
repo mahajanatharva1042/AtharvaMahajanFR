@@ -38,9 +38,13 @@ export function useCameraDamping() {
 
   const targetFov =
     target === "laptop" || target === "tablet" || target === "phone"
-      ? (isMobile ? 44 : 38)
+      ? isMobile
+        ? 44
+        : 38
       : target === "tv"
-        ? (isMobile ? 46 : 42)
+        ? isMobile
+          ? 46
+          : 42
         : 48;
 
   // Initial mount - place camera correctly
@@ -85,11 +89,28 @@ export function useCameraDamping() {
     const needsDoorRoute = isOutsidePrev !== isOutsideNext;
     if (needsDoorRoute && !doorOpen) openDoor();
 
-    const finalPos: [number, number, number] = [...targetPos] as [number, number, number];
-    const finalLook: [number, number, number] = [...targetLook] as [number, number, number];
+    const finalPos: [number, number, number] = [...targetPos] as [
+      number,
+      number,
+      number,
+    ];
+    const finalLook: [number, number, number] = [...targetLook] as [
+      number,
+      number,
+      number,
+    ];
 
-    if (target === "laptop" || target === "tablet" || target === "phone" || target === "tv") {
-      const dir = new THREE.Vector3(finalPos[0] - finalLook[0], finalPos[1] - finalLook[1], finalPos[2] - finalLook[2]).normalize();
+    if (
+      target === "laptop" ||
+      target === "tablet" ||
+      target === "phone" ||
+      target === "tv"
+    ) {
+      const dir = new THREE.Vector3(
+        finalPos[0] - finalLook[0],
+        finalPos[1] - finalLook[1],
+        finalPos[2] - finalLook[2],
+      ).normalize();
       const offset = isMobile ? 0.45 : 0;
       finalPos[0] += dir.x * offset;
       finalPos[1] += dir.y * offset;
@@ -97,7 +118,11 @@ export function useCameraDamping() {
       if (isMobile && target !== "tv") finalPos[1] += 0.06;
     }
 
-    const posProxy = { x: camera.position.x, y: camera.position.y, z: camera.position.z };
+    const posProxy = {
+      x: camera.position.x,
+      y: camera.position.y,
+      z: camera.position.z,
+    };
     const curLook = new THREE.Vector3();
     camera.getWorldDirection(curLook);
     const curLookPos = camera.position.clone().add(curLook);
@@ -135,7 +160,7 @@ export function useCameraDamping() {
           ease: "inOutCubic",
           onUpdate: () => camera.lookAt(lookProxy.x, lookProxy.y, lookProxy.z),
         },
-        0
+        0,
       );
       tl.add(
         fovProxy,
@@ -150,7 +175,7 @@ export function useCameraDamping() {
             }
           },
         },
-        0
+        0,
       );
       animRef.current = tl;
     };
@@ -180,9 +205,10 @@ export function useCameraDamping() {
             z: wp.pos.z,
             duration: wp.dur,
             ease: "inOutCubic",
-            onUpdate: () => camera.position.set(posProxy.x, posProxy.y, posProxy.z),
+            onUpdate: () =>
+              camera.position.set(posProxy.x, posProxy.y, posProxy.z),
           },
-          "+=0"
+          "+=0",
         );
         tl.add(
           lookProxy,
@@ -192,23 +218,37 @@ export function useCameraDamping() {
             z: wp.look.z,
             duration: wp.dur,
             ease: "inOutCubic",
-            onUpdate: () => camera.lookAt(lookProxy.x, lookProxy.y, lookProxy.z),
+            onUpdate: () =>
+              camera.lookAt(lookProxy.x, lookProxy.y, lookProxy.z),
           },
-          "<"
+          "<",
         );
       });
       animRef.current = tl;
     } else {
       animateToFinal();
     }
-  }, [target, doorOpen, openDoor, closeDoor, setIsMoving, targetPos, targetLook, targetFov, camera, reducedMotion, isMobile]);
+  }, [
+    target,
+    doorOpen,
+    openDoor,
+    closeDoor,
+    setIsMoving,
+    targetPos,
+    targetLook,
+    targetFov,
+    camera,
+    reducedMotion,
+    isMobile,
+  ]);
 
   // Idle parallax
   const idleOffset = useRef(new THREE.Vector3());
   useFrame((state) => {
     if (freeCam || reducedMotion) return;
     if (useUIStore.getState().isMoving) return;
-    const isDevice = target === "laptop" || target === "tablet" || target === "phone";
+    const isDevice =
+      target === "laptop" || target === "tablet" || target === "phone";
     const fx = isDevice ? 0.015 : 0.06;
     const fy = isDevice ? 0.01 : 0.04;
     idleOffset.current.set(state.pointer.x * fx, state.pointer.y * fy, 0);

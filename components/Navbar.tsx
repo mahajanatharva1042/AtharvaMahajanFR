@@ -63,7 +63,7 @@ export function Navbar() {
           }
         }
       },
-      { rootMargin: "-35% 0px -60% 0px" }
+      { rootMargin: "-35% 0px -60% 0px" },
     );
 
     elements.forEach((el) => observer.observe(el));
@@ -88,8 +88,14 @@ export function Navbar() {
           : "border-transparent bg-transparent"
       }`}
     >
-      <nav aria-label="Primary" className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-        <a href="#top" className="flex items-center gap-2 font-mono text-lg font-bold text-accent">
+      <nav
+        aria-label="Primary"
+        className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6"
+      >
+        <a
+          href="#top"
+          className="flex items-center gap-2 font-mono text-lg font-bold text-accent"
+        >
           <SpLogo size="sm" />
           <span>
             AtharvaMahajan<span className="text-white">.Dev</span>
@@ -108,7 +114,6 @@ export function Navbar() {
               </a>
             </li>
           ))}
-
         </ul>
 
         <div className="flex items-center gap-2">
@@ -169,7 +174,11 @@ export function Navbar() {
                       const id = link.href.slice(1);
                       requestAnimationFrame(() => {
                         const el = document.getElementById(id);
-                        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+                        if (el)
+                          el.scrollIntoView({
+                            behavior: "smooth",
+                            block: "start",
+                          });
                         else window.location.hash = link.href;
                       });
                     }}

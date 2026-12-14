@@ -5,10 +5,22 @@ import { chromium } from "@playwright/test";
  * Usage: node scripts/glb-preview/shot.mjs <model> <cam> [rx] [ry] [rz] [scale] [x] [y] [z]
  * Start the server first: node scripts/glb-preview/server.mjs
  */
-const [model, cam, rx = "0", ry = "0", rz = "0", scale = "1", x = "0", y = "0", z = "0"] = process.argv.slice(2);
+const [
+  model,
+  cam,
+  rx = "0",
+  ry = "0",
+  rz = "0",
+  scale = "1",
+  x = "0",
+  y = "0",
+  z = "0",
+] = process.argv.slice(2);
 
 if (!model || !cam) {
-  console.error("usage: node scripts/glb-preview/shot.mjs <model> <cam> [rx] [ry] [rz] [scale] [x] [y] [z]");
+  console.error(
+    "usage: node scripts/glb-preview/shot.mjs <model> <cam> [rx] [ry] [rz] [scale] [x] [y] [z]",
+  );
   process.exit(1);
 }
 

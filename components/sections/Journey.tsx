@@ -41,7 +41,9 @@ export function Journey() {
                       <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-accent/40 text-accent">
                         <Icon className="h-3.5 w-3.5" />
                       </span>
-                      <h3 className="font-bold text-white">{milestone.title}</h3>
+                      <h3 className="font-bold text-white">
+                        {milestone.title}
+                      </h3>
                       <span className="rounded-full border border-white/10 px-2 py-0.5 font-mono text-[10px] text-muted">
                         {label}
                       </span>

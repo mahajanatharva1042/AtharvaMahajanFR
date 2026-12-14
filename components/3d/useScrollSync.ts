@@ -52,7 +52,7 @@ export function useScrollSync() {
         root: null,
         rootMargin: "-20% 0px -60% 0px",
         threshold: [0, 0.25, 0.4, 0.6, 0.75, 1],
-      }
+      },
     );
 
     const sections = document.querySelectorAll("section[id]");

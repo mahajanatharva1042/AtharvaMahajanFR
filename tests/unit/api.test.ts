@@ -36,7 +36,9 @@ describe("UT-02 · API ↔ data agreement", () => {
     const body = await read(await getProjects());
     expect(Array.isArray(body)).toBe(true);
     expect(body).toHaveLength(projects.length);
-    expect(body.map((p: { id: number }) => p.id)).toEqual(projects.map((p) => p.id));
+    expect(body.map((p: { id: number }) => p.id)).toEqual(
+      projects.map((p) => p.id),
+    );
   });
 
   it("GET /api/experience matches lib/data.ts", async () => {
@@ -70,7 +72,7 @@ describe("UT-03 · POST /api/contact validation", () => {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: "{not json",
-      })
+      }),
     );
     expect(res.status).toBe(400);
     expect((await res.json()).success).toBe(false);
@@ -83,13 +85,15 @@ describe("UT-03 · POST /api/contact validation", () => {
 
   it("rejects a malformed email with 400", async () => {
     const res = await postContact(
-      contactRequest({ ...VALID_BODY, email: "not-an-email" })
+      contactRequest({ ...VALID_BODY, email: "not-an-email" }),
     );
     expect(res.status).toBe(400);
   });
 
   it("rejects a short message with 400", async () => {
-    const res = await postContact(contactRequest({ ...VALID_BODY, message: "short" }));
+    const res = await postContact(
+      contactRequest({ ...VALID_BODY, message: "short" }),
+    );
     expect(res.status).toBe(400);
   });
 

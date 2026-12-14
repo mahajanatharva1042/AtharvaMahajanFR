@@ -18,7 +18,7 @@ export function getClientIp(request: Request): string {
 export function rateLimit(
   key: string,
   limit: number,
-  windowMs: number
+  windowMs: number,
 ): { ok: boolean; retryAfter: number } {
   const now = Date.now();
 

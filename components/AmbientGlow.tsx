@@ -10,8 +10,16 @@ export function AmbientGlow() {
   const mouseY = useMotionValue(0);
 
   // Snappier follow
-  const smoothX = useSpring(mouseX, { damping: 32, stiffness: 420, mass: 0.12 });
-  const smoothY = useSpring(mouseY, { damping: 32, stiffness: 420, mass: 0.12 });
+  const smoothX = useSpring(mouseX, {
+    damping: 32,
+    stiffness: 420,
+    mass: 0.12,
+  });
+  const smoothY = useSpring(mouseY, {
+    damping: 32,
+    stiffness: 420,
+    mass: 0.12,
+  });
 
   useLayoutEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect

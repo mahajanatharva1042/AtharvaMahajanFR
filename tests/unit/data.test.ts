@@ -40,7 +40,9 @@ describe("UT-01 · Content parity (lib/data.ts)", () => {
 
   it("every item has a unique id", () => {
     for (const collection of ID_COLLECTIONS) {
-      const ids = collection.map((item) => item.id).filter((id) => id !== undefined);
+      const ids = collection
+        .map((item) => item.id)
+        .filter((id) => id !== undefined);
       expect(ids.length).toBe(collection.length);
       expect(new Set(ids).size).toBe(ids.length);
     }

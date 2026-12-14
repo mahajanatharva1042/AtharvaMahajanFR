@@ -1,12 +1,12 @@
-import {
-  GitHubIcon,
-  InstagramIcon,
-  XIcon,
-} from "./icons";
+import { GitHubIcon, InstagramIcon, XIcon } from "./icons";
 
 export function Footer() {
   const socials = [
-    { label: "GitHub", href: "https://github.com/mahajanatharva1042", Icon: GitHubIcon },
+    {
+      label: "GitHub",
+      href: "https://github.com/mahajanatharva1042",
+      Icon: GitHubIcon,
+    },
     {
       label: "Instagram",
       href: "https://www.instagram.com/mahajan.atharva.fr/",
@@ -43,7 +43,8 @@ export function Footer() {
         </div>
 
         <p className="text-xs text-muted">
-          © {new Date().getFullYear()} Atharva Mahajan · Built with Next.js · Updated Dec 2026
+          © {new Date().getFullYear()} Atharva Mahajan · Built with Next.js ·
+          Updated Dec 2026
         </p>
       </div>
     </footer>

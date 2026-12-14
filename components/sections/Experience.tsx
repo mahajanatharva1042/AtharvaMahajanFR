@@ -6,7 +6,6 @@ import { SectionHeading } from "../SectionHeading";
 import { BriefcaseIcon } from "../icons";
 
 export function Experience() {
-
   return (
     <section
       id="experience"

@@ -21,7 +21,8 @@ export function AnimeRevealProvider() {
         els.forEach((el) => {
           const type = el.dataset.anime || "fade";
           if (type === "stagger") {
-            const children = el.querySelectorAll<HTMLElement>("[data-anime-child]");
+            const children =
+              el.querySelectorAll<HTMLElement>("[data-anime-child]");
             if (children.length) {
               animate(children, {
                 y: [24, 0],
@@ -62,7 +63,8 @@ export function AnimeRevealProvider() {
             const el = entry.target as HTMLElement;
             const type = el.dataset.anime;
             if (type === "stagger") {
-              const children = el.querySelectorAll<HTMLElement>("[data-anime-child]");
+              const children =
+                el.querySelectorAll<HTMLElement>("[data-anime-child]");
               animate(children, {
                 y: [16, 0],
                 opacity: [0, 1],
@@ -82,7 +84,7 @@ export function AnimeRevealProvider() {
           }
         });
       },
-      { threshold: 0.15, rootMargin: "0px 0px -40px 0px" }
+      { threshold: 0.15, rootMargin: "0px 0px -40px 0px" },
     );
 
     els.forEach((el) => obs.observe(el));

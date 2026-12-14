@@ -8,7 +8,9 @@ import { SectionHeading } from "../SectionHeading";
 import { AwardIcon } from "../icons";
 
 export function Certifications() {
-  const { data: about } = useFetch<{ certifications: Certification[] }>("/api/about");
+  const { data: about } = useFetch<{ certifications: Certification[] }>(
+    "/api/about",
+  );
   const certifications = about?.certifications ?? defaultCertifications;
 
   if (certifications.length === 0) return null;

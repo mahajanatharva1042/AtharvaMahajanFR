@@ -35,7 +35,7 @@ export async function POST(request: Request) {
   if (!limit.ok) {
     return NextResponse.json(
       { success: false, error: "Too many requests" },
-      { status: 429, headers: { "Retry-After": String(limit.retryAfter) } }
+      { status: 429, headers: { "Retry-After": String(limit.retryAfter) } },
     );
   }
 
@@ -48,7 +48,7 @@ export async function POST(request: Request) {
 
   const userAgent = (request.headers.get("user-agent") ?? "unknown").slice(
     0,
-    MAX_USER_AGENT_LENGTH
+    MAX_USER_AGENT_LENGTH,
   );
 
   const entry = JSON.stringify({
@@ -77,7 +77,7 @@ export async function GET(request: Request) {
   if (!limit.ok) {
     return NextResponse.json(
       { error: "Too many requests" },
-      { status: 429, headers: { "Retry-After": String(limit.retryAfter) } }
+      { status: 429, headers: { "Retry-After": String(limit.retryAfter) } },
     );
   }
 

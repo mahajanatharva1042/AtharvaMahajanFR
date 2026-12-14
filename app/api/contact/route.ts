@@ -18,7 +18,7 @@ export async function POST(request: Request) {
   if (!limit.ok) {
     return NextResponse.json(
       { success: false, error: "Too many requests. Please try again later." },
-      { status: 429, headers: { "Retry-After": String(limit.retryAfter) } }
+      { status: 429, headers: { "Retry-After": String(limit.retryAfter) } },
     );
   }
 
@@ -49,7 +49,8 @@ export async function POST(request: Request) {
   }
 
   const name = typeof body.name === "string" ? body.name.trim() : "";
-  const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
+  const email =
+    typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
   const message = typeof body.message === "string" ? body.message.trim() : "";
   const honeypot = typeof body.honeypot === "string" ? body.honeypot : "";
 
@@ -65,14 +66,20 @@ export async function POST(request: Request) {
     return validationError("A valid email address is required");
   }
   if (message.length < 10 || message.length > MAX_MESSAGE) {
-    return validationError(`Message must be between 10 and ${MAX_MESSAGE} characters`);
+    return validationError(
+      `Message must be between 10 and ${MAX_MESSAGE} characters`,
+    );
   }
 
   const apiKey = process.env.RESEND_API_KEY;
   const recipient = process.env.CONTACT_EMAIL ?? "mahajanatharvafr@gmail.com";
 
   const escapeHtml = (s: string) =>
-    s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    s
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
 
   const html = `<!DOCTYPE html>
 <html>
@@ -151,20 +158,22 @@ export async function POST(request: Request) {
       if (!res.ok) {
         return NextResponse.json(
           { success: false, error: "Failed to deliver message" },
-          { status: 502 }
+          { status: 502 },
         );
       }
     } catch {
       return NextResponse.json(
         { success: false, error: "Email service unavailable" },
-        { status: 502 }
+        { status: 502 },
       );
     }
   } else {
     // Avoid logging personal data; the mailto fallback carries the message.
-    console.log("[contact] message received (mailto fallback, RESEND_API_KEY not set)");
+    console.log(
+      "[contact] message received (mailto fallback, RESEND_API_KEY not set)",
+    );
     const mailto = `mailto:${recipient}?subject=${encodeURIComponent(
-      `Portfolio message from ${name}`
+      `Portfolio message from ${name}`,
     )}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`)}`;
     return NextResponse.json({ success: true, mailto });
   }

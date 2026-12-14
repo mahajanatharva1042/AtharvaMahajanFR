@@ -11,7 +11,10 @@ function makeCanvas(w: number, h: number): HTMLCanvasElement {
   return c;
 }
 
-function toTexture(c: HTMLCanvasElement, repeat?: [number, number]): THREE.CanvasTexture {
+function toTexture(
+  c: HTMLCanvasElement,
+  repeat?: [number, number],
+): THREE.CanvasTexture {
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = 4;
@@ -21,14 +24,27 @@ function toTexture(c: HTMLCanvasElement, repeat?: [number, number]): THREE.Canva
   return tex;
 }
 
-function get(key: string, gen: () => HTMLCanvasElement, repeat?: [number, number]) {
+function get(
+  key: string,
+  gen: () => HTMLCanvasElement,
+  repeat?: [number, number],
+) {
   if (typeof document === "undefined") return null;
   const k = `${key}|${repeat ? repeat.join("x") : "1"}`;
   if (!cache.has(k)) cache.set(k, toTexture(gen(), repeat));
   return cache.get(k)!;
 }
 
-function noise(g: CanvasRenderingContext2D, w: number, h: number, count: number, light: string, dark: string, aMin = 0.05, aMax = 0.1) {
+function noise(
+  g: CanvasRenderingContext2D,
+  w: number,
+  h: number,
+  count: number,
+  light: string,
+  dark: string,
+  aMin = 0.05,
+  aMax = 0.1,
+) {
   for (let i = 0; i < count; i++) {
     g.globalAlpha = aMin + Math.random() * (aMax - aMin);
     g.fillStyle = Math.random() < 0.5 ? light : dark;
@@ -48,7 +64,14 @@ function woodCanvas(): HTMLCanvasElement {
     const wave = Math.sin(x * 0.04) * 8 + Math.sin(x * 0.12) * 3;
     const r = Math.random();
     g.globalAlpha = 0.06 + Math.random() * 0.12;
-    g.fillStyle = r < 0.3 ? "#24140b" : r < 0.65 ? "#5a3a22" : r < 0.85 ? "#6d472a" : "#1a0d06";
+    g.fillStyle =
+      r < 0.3
+        ? "#24140b"
+        : r < 0.65
+          ? "#5a3a22"
+          : r < 0.85
+            ? "#6d472a"
+            : "#1a0d06";
     g.fillRect(x + wave, 0, 1 + Math.random() * 2.5, 512);
   }
 
@@ -90,7 +113,12 @@ function brushedCanvas(): HTMLCanvasElement {
   for (let i = 0; i < 1200; i++) {
     g.globalAlpha = 0.05 + Math.random() * 0.1;
     g.fillStyle = Math.random() < 0.6 ? "#383846" : "#08080a";
-    g.fillRect(Math.random() * 512, Math.random() * 512, 3 + Math.random() * 6, 1);
+    g.fillRect(
+      Math.random() * 512,
+      Math.random() * 512,
+      3 + Math.random() * 6,
+      1,
+    );
   }
 
   // Anisotropic diagonal metallic sheen
@@ -142,7 +170,16 @@ function fabricCanvas(base: string): HTMLCanvasElement {
       g.stroke();
     }
   }
-  noise(g, 512, 512, 1000, "rgba(255,255,255,0.18)", "rgba(0,0,0,0.35)", 0.03, 0.07);
+  noise(
+    g,
+    512,
+    512,
+    1000,
+    "rgba(255,255,255,0.18)",
+    "rgba(0,0,0,0.35)",
+    0.03,
+    0.07,
+  );
   return c;
 }
 
@@ -187,7 +224,11 @@ function deskMatCanvas(): HTMLCanvasElement {
   return c;
 }
 
-function speckleCanvas(base: string, light: string, dark: string): HTMLCanvasElement {
+function speckleCanvas(
+  base: string,
+  light: string,
+  dark: string,
+): HTMLCanvasElement {
   const c = makeCanvas(256, 256);
   const g = c.getContext("2d")!;
   g.fillStyle = base;
@@ -205,7 +246,13 @@ function plasterCanvas(): HTMLCanvasElement {
     g.globalAlpha = 0.02 + Math.random() * 0.04;
     g.fillStyle = Math.random() < 0.5 ? "#24242b" : "#0d0d11";
     g.beginPath();
-    g.arc(Math.random() * 512, Math.random() * 512, 30 + Math.random() * 80, 0, Math.PI * 2);
+    g.arc(
+      Math.random() * 512,
+      Math.random() * 512,
+      30 + Math.random() * 80,
+      0,
+      Math.PI * 2,
+    );
     g.fill();
   }
   noise(g, 512, 512, 1000, "#2c2c36", "#09090c", 0.02, 0.05);
@@ -299,20 +346,30 @@ function floorCanvas(): HTMLCanvasElement {
 }
 
 export const woodTexture = () => get("wood", woodCanvas);
-export const woodTextureRepeat = (r: [number, number]) => get("wood", woodCanvas, r);
+export const woodTextureRepeat = (r: [number, number]) =>
+  get("wood", woodCanvas, r);
 export const brushedTexture = () => get("brushed", brushedCanvas);
-export const brushedTextureRepeat = (r: [number, number]) => get("brushed", brushedCanvas, r);
-export const fabricTexture = (base: string) => get(`fabric:${base}`, () => fabricCanvas(base));
+export const brushedTextureRepeat = (r: [number, number]) =>
+  get("brushed", brushedCanvas, r);
+export const fabricTexture = (base: string) =>
+  get(`fabric:${base}`, () => fabricCanvas(base));
 export const deskMatTexture = () => get("deskMat", deskMatCanvas);
-export const acousticSlatTexture = (r?: [number, number]) => get("acousticSlat", acousticSlatCanvas, r);
+export const acousticSlatTexture = (r?: [number, number]) =>
+  get("acousticSlat", acousticSlatCanvas, r);
 
 // Shared speckle palette
-const speckleDark = () => get("speckle:dark", () => speckleCanvas("#101014", "#1c1c24", "#07070a"));
-const speckleMid = () => get("speckle:mid", () => speckleCanvas("#14141a", "#1d1d26", "#0a0a0e"));
-const speckleWarm = () => get("speckle:warm", () => speckleCanvas("#1a1610", "#2a2218", "#0f0a07"));
-const speckleCool = () => get("speckle:cool", () => speckleCanvas("#10141a", "#181e2a", "#080b10"));
-const speckleTrim = () => get("speckle:trim", () => speckleCanvas("#101014", "#18181e", "#08080b"));
-const speckleCarpet = () => get("speckle:carpet", () => speckleCanvas("#1a2028", "#232b36", "#0e1218"));
+const speckleDark = () =>
+  get("speckle:dark", () => speckleCanvas("#101014", "#1c1c24", "#07070a"));
+const speckleMid = () =>
+  get("speckle:mid", () => speckleCanvas("#14141a", "#1d1d26", "#0a0a0e"));
+const speckleWarm = () =>
+  get("speckle:warm", () => speckleCanvas("#1a1610", "#2a2218", "#0f0a07"));
+const speckleCool = () =>
+  get("speckle:cool", () => speckleCanvas("#10141a", "#181e2a", "#080b10"));
+const speckleTrim = () =>
+  get("speckle:trim", () => speckleCanvas("#101014", "#18181e", "#08080b"));
+const speckleCarpet = () =>
+  get("speckle:carpet", () => speckleCanvas("#1a2028", "#232b36", "#0e1218"));
 
 export const speckleTexture = () => speckleDark();
 export const speckleTextureDark = speckleDark;
@@ -323,9 +380,11 @@ export const speckleTextureTrim = speckleTrim;
 export const speckleTextureCarpet = speckleCarpet;
 
 export const plasterTexture = () => get("plaster", plasterCanvas);
-export const plasterTextureRepeat = (r: [number, number]) => get("plaster", plasterCanvas, r);
+export const plasterTextureRepeat = (r: [number, number]) =>
+  get("plaster", plasterCanvas, r);
 export const floorTexture = () => get("floor", floorCanvas);
-export const floorTextureRepeat = (r: [number, number]) => get("floor", floorCanvas, r);
+export const floorTextureRepeat = (r: [number, number]) =>
+  get("floor", floorCanvas, r);
 
 export function disposeTextureCache() {
   cache.forEach((tex) => tex.dispose());
@@ -506,7 +565,8 @@ function posterCanvas(): HTMLCanvasElement {
   for (let i = 0; i < 8; i++) {
     g.beginPath();
     g.arc(256, 256, 40 + i * 24, 0, Math.PI * 1.5);
-    g.strokeStyle = i % 2 === 0 ? "rgba(255, 215, 0, 0.5)" : "rgba(125, 211, 252, 0.4)";
+    g.strokeStyle =
+      i % 2 === 0 ? "rgba(255, 215, 0, 0.5)" : "rgba(125, 211, 252, 0.4)";
     g.stroke();
   }
 

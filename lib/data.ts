@@ -14,8 +14,7 @@ import type {
 export const profile: Profile = {
   id: 1,
   name: "Atharva Mahajan",
-  subheading:
-    "Specialized Hardware & Backend Developer · Full-Time Freelancer",
+  subheading: "Specialized Hardware & Backend Developer · Full-Time Freelancer",
   photoUrl: null,
   email: "mahajanatharvafr@gmail.com",
   place: "Surat, Gujarat, India",
@@ -38,7 +37,17 @@ export const certifications: Certification[] = [];
 export const skillGroups: SkillGroup[] = [
   {
     category: "Languages",
-    skills: ["C++20", "C", "Python", "Dart", "TypeScript", "JavaScript", "HLSL", "GLSL", "SQL"],
+    skills: [
+      "C++20",
+      "C",
+      "Python",
+      "Dart",
+      "TypeScript",
+      "JavaScript",
+      "HLSL",
+      "GLSL",
+      "SQL",
+    ],
   },
   {
     category: "Graphics & GPU",
@@ -130,8 +139,7 @@ export const projects: Project[] = [
     description:
       "Web portal for an AI-powered crop disease and fruit detection ecosystem. Pairs with an Android app built on TensorFlow Lite, Firebase and a trained CNN to identify crop diseases, surface recommended solutions and preventive measures, and keep farmers updated in real time.",
     tags: ["Next.js", "TypeScript", "TensorFlow Lite", "Firebase"],
-    githubUrl:
-      "https://github.com/mahajanatharva1042/CropIQ-Web-Portal",
+    githubUrl: "https://github.com/mahajanatharva1042/CropIQ-Web-Portal",
     demoUrl: "https://cropiq-web-portal.vercel.app",
     year: "2026",
     highlight: "Smart-agriculture collaboration",

@@ -66,7 +66,10 @@ export function TiltCard({ children, className }: TiltCardProps) {
           style={{ background: spotlight }}
         />
       )}
-      <div className="relative h-full" style={{ transform: "translateZ(28px)" }}>
+      <div
+        className="relative h-full"
+        style={{ transform: "translateZ(28px)" }}
+      >
         {children}
       </div>
     </motion.div>

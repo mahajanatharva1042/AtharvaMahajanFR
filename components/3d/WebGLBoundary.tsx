@@ -61,14 +61,17 @@ export class WebGLBoundary extends Component<Props, State> {
                 LAPTOP · SKILLS
               </div>
               <div className="flex flex-wrap gap-1.5">
-                {skillGroups.flatMap((g) => g.skills).slice(0, 12).map((s) => (
-                  <span
-                    key={s}
-                    className="rounded border border-white/10 bg-white/5 px-2 py-0.5 text-[11px] text-[#c9c6d0]"
-                  >
-                    {s}
-                  </span>
-                ))}
+                {skillGroups
+                  .flatMap((g) => g.skills)
+                  .slice(0, 12)
+                  .map((s) => (
+                    <span
+                      key={s}
+                      className="rounded border border-white/10 bg-white/5 px-2 py-0.5 text-[11px] text-[#c9c6d0]"
+                    >
+                      {s}
+                    </span>
+                  ))}
               </div>
             </div>
             <div className="rounded-xl border border-white/10 bg-white/5 p-4">
@@ -77,16 +80,28 @@ export class WebGLBoundary extends Component<Props, State> {
               </div>
               <div className="space-y-2 text-[12px] leading-snug text-[#a8a5b0]">
                 <div>
-                  <span className="font-bold text-white">50+ Client Products</span>
-                  <span className="ml-1.5 font-mono text-[10px] text-[#ffd700]/80">2025–2026</span>
+                  <span className="font-bold text-white">
+                    50+ Client Products
+                  </span>
+                  <span className="ml-1.5 font-mono text-[10px] text-[#ffd700]/80">
+                    2025–2026
+                  </span>
                 </div>
                 <div>
-                  <span className="font-bold text-white">Checkerboard Rendering</span>
-                  <span className="ml-1.5 font-mono text-[10px] text-[#ffd700]/80">Sep 2026</span>
+                  <span className="font-bold text-white">
+                    Checkerboard Rendering
+                  </span>
+                  <span className="ml-1.5 font-mono text-[10px] text-[#ffd700]/80">
+                    Sep 2026
+                  </span>
                 </div>
                 <div>
-                  <span className="font-bold text-white">Edge POS Analytics</span>
-                  <span className="ml-1.5 font-mono text-[10px] text-[#ffd700]/80">Oct 2026</span>
+                  <span className="font-bold text-white">
+                    Edge POS Analytics
+                  </span>
+                  <span className="ml-1.5 font-mono text-[10px] text-[#ffd700]/80">
+                    Oct 2026
+                  </span>
                 </div>
               </div>
             </div>
@@ -96,16 +111,28 @@ export class WebGLBoundary extends Component<Props, State> {
               </div>
               <div className="space-y-2 text-[12px] leading-snug text-[#a8a5b0]">
                 <div>
-                  <span className="font-bold text-white">Checkerboard Rendering</span>
-                  <span className="ml-1.5 font-mono text-[10px] text-[#7dd3fc]">RDR2 CBR · 2026</span>
+                  <span className="font-bold text-white">
+                    Checkerboard Rendering
+                  </span>
+                  <span className="ml-1.5 font-mono text-[10px] text-[#7dd3fc]">
+                    RDR2 CBR · 2026
+                  </span>
                 </div>
                 <div>
-                  <span className="font-bold text-white">Edge POS Analytics</span>
-                  <span className="ml-1.5 font-mono text-[10px] text-[#7dd3fc]">KAN routing · 2026</span>
+                  <span className="font-bold text-white">
+                    Edge POS Analytics
+                  </span>
+                  <span className="ml-1.5 font-mono text-[10px] text-[#7dd3fc]">
+                    KAN routing · 2026
+                  </span>
                 </div>
                 <div>
-                  <span className="font-bold text-white">50+ Client Products</span>
-                  <span className="ml-1.5 font-mono text-[10px] text-[#7dd3fc]">Freelance · 2025–2026</span>
+                  <span className="font-bold text-white">
+                    50+ Client Products
+                  </span>
+                  <span className="ml-1.5 font-mono text-[10px] text-[#7dd3fc]">
+                    Freelance · 2025–2026
+                  </span>
                 </div>
               </div>
             </div>

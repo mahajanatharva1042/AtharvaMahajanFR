@@ -20,7 +20,8 @@ createServer(async (req, res) => {
   if (path === "/" || path === "/index.html") {
     path = "/scripts/glb-preview/index.html";
   } else if (path.startsWith("/lib/addons/")) {
-    path = "/node_modules/three/examples/jsm/" + path.slice("/lib/addons/".length);
+    path =
+      "/node_modules/three/examples/jsm/" + path.slice("/lib/addons/".length);
   } else if (path.startsWith("/lib/")) {
     path = "/node_modules/three/build/" + path.slice("/lib/".length);
   } else if (path.endsWith("/")) {
@@ -35,7 +36,9 @@ createServer(async (req, res) => {
   }
   try {
     const data = await readFile(file);
-    res.writeHead(200, { "content-type": MIME[extname(file)] ?? "application/octet-stream" });
+    res.writeHead(200, {
+      "content-type": MIME[extname(file)] ?? "application/octet-stream",
+    });
     res.end(data);
   } catch {
     res.writeHead(404);

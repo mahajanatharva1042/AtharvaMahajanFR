@@ -33,31 +33,49 @@ export async function GET() {
   try {
     const res = await fetch("https://leetcode.com/graphql", {
       method: "POST",
-      headers: { "Content-Type": "application/json", Referer: "https://leetcode.com" },
+      headers: {
+        "Content-Type": "application/json",
+        Referer: "https://leetcode.com",
+      },
       body: JSON.stringify({ query, variables: { username: USERNAME } }),
       next: { revalidate: 3600 },
     });
 
-    if (!res.ok) return NextResponse.json({ error: "LeetCode fetch failed" }, { status: 502 });
+    if (!res.ok)
+      return NextResponse.json(
+        { error: "LeetCode fetch failed" },
+        { status: 502 },
+      );
 
     const json = await res.json();
     const user = json.data?.matchedUser;
-    if (!user) return NextResponse.json({ error: "User not found" }, { status: 404 });
+    if (!user)
+      return NextResponse.json({ error: "User not found" }, { status: 404 });
 
     const ranking: number = user.profile?.ranking ?? 0;
     const ac = user.submitStatsGlobal?.acSubmissionNum ?? [];
     const solved = {
-      all: ac.find((d: { difficulty: string }) => d.difficulty === "All")?.count ?? 0,
-      easy: ac.find((d: { difficulty: string }) => d.difficulty === "Easy")?.count ?? 0,
-      medium: ac.find((d: { difficulty: string }) => d.difficulty === "Medium")?.count ?? 0,
-      hard: ac.find((d: { difficulty: string }) => d.difficulty === "Hard")?.count ?? 0,
+      all:
+        ac.find((d: { difficulty: string }) => d.difficulty === "All")?.count ??
+        0,
+      easy:
+        ac.find((d: { difficulty: string }) => d.difficulty === "Easy")
+          ?.count ?? 0,
+      medium:
+        ac.find((d: { difficulty: string }) => d.difficulty === "Medium")
+          ?.count ?? 0,
+      hard:
+        ac.find((d: { difficulty: string }) => d.difficulty === "Hard")
+          ?.count ?? 0,
     };
     const streak: number = user.userCalendar?.streak ?? 0;
 
     // Parse submissionCalendar: stringified JSON { timestamp: count }
     let calendar: CalendarPoint[] = [];
     try {
-      const raw = JSON.parse(user.userCalendar?.submissionCalendar ?? "{}") as Record<string, number>;
+      const raw = JSON.parse(
+        user.userCalendar?.submissionCalendar ?? "{}",
+      ) as Record<string, number>;
       calendar = Object.entries(raw)
         .map(([ts, count]) => {
           const d = new Date(Number(ts) * 1000);
@@ -71,12 +89,18 @@ export async function GET() {
 
     const contestHistory = (json.data?.userContestRankingHistory ?? [])
       .filter((h: { attended: boolean }) => h.attended)
-      .map((h: { rating: number; ranking: number; contest: { title: string; startTime: number } }) => ({
-        title: h.contest.title,
-        rating: Math.round(h.rating),
-        ranking: h.ranking,
-        date: new Date(h.contest.startTime * 1000).toISOString().slice(0, 10),
-      }));
+      .map(
+        (h: {
+          rating: number;
+          ranking: number;
+          contest: { title: string; startTime: number };
+        }) => ({
+          title: h.contest.title,
+          rating: Math.round(h.rating),
+          ranking: h.ranking,
+          date: new Date(h.contest.startTime * 1000).toISOString().slice(0, 10),
+        }),
+      );
 
     const contestRanking = json.data?.userContestRanking ?? null;
 

@@ -10,13 +10,17 @@ test.describe("E2E-02 · 3D workspace loads", () => {
 
     await page.goto("/3d");
 
-    await expect(page).toHaveTitle(/Atharva Mahajan|Workspace|3D/, { timeout: 30_000 });
+    await expect(page).toHaveTitle(/Atharva Mahajan|Workspace|3D/, {
+      timeout: 30_000,
+    });
     await page.waitForTimeout(4_000);
 
     const hud = page.getByText(/HUD|Help|Settings/i);
     const visible = await hud.count();
     expect(visible).toBeGreaterThan(0);
 
-    expect(errors.filter((e) => !/WebGL|GPU|swiftshader|context lost/i.test(e))).toEqual([]);
+    expect(
+      errors.filter((e) => !/WebGL|GPU|swiftshader|context lost/i.test(e)),
+    ).toEqual([]);
   });
 });

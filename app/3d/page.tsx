@@ -41,14 +41,18 @@ export default function WorkspacePage() {
   }, [loading, doorOpen, target, go, openDoor]);
 
   useEffect(() => {
-    setReducedMotion(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    setReducedMotion(
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    );
 
     const navigateTo = (id: NavTarget) => {
-      if (id === "overview" || id === "wall" || id === "entry" || id === "door") go(id);
+      if (id === "overview" || id === "wall" || id === "entry" || id === "door")
+        go(id);
       else openDevice(id);
     };
 
-    const getCurrentIndex = () => SEQUENCE.indexOf(useUIStore.getState().target);
+    const getCurrentIndex = () =>
+      SEQUENCE.indexOf(useUIStore.getState().target);
 
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -63,7 +67,8 @@ export default function WorkspacePage() {
         const current = getCurrentIndex();
         if (current === -1) return;
         const step = e.key === "ArrowRight" ? 1 : -1;
-        const next = SEQUENCE[(current + step + SEQUENCE.length) % SEQUENCE.length];
+        const next =
+          SEQUENCE[(current + step + SEQUENCE.length) % SEQUENCE.length];
         navigateTo(next);
       }
     };

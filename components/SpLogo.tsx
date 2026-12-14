@@ -3,7 +3,13 @@
 import { useEffect, useRef } from "react";
 import { animate, createTimeline, stagger } from "animejs";
 
-export function SpLogo({ size = "md", className = "" }: { size?: "sm" | "md" | "lg"; className?: string }) {
+export function SpLogo({
+  size = "md",
+  className = "",
+}: {
+  size?: "sm" | "md" | "lg";
+  className?: string;
+}) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -36,7 +42,9 @@ export function SpLogo({ size = "md", className = "" }: { size?: "sm" | "md" | "
     tl.add(pEl, { scale: 1, duration: 350 }, "<");
 
     const grid = el.querySelectorAll(".sp-dot");
-    const gridAnim = (animate as unknown as (a: unknown, b: unknown) => { pause: () => void })(grid, {
+    const gridAnim = (
+      animate as unknown as (a: unknown, b: unknown) => { pause: () => void }
+    )(grid, {
       scale: [1, 1.3, 1],
       opacity: [0.25, 0.6, 0.25],
       duration: 1100,
@@ -54,20 +62,38 @@ export function SpLogo({ size = "md", className = "" }: { size?: "sm" | "md" | "
     };
   }, []);
 
-  const box = size === "sm" ? "h-8 w-8" : size === "lg" ? "h-16 w-16" : "h-9 w-9";
-  const text = size === "sm" ? "text-[10px]" : size === "lg" ? "text-xl" : "text-[11px]";
+  const box =
+    size === "sm" ? "h-8 w-8" : size === "lg" ? "h-16 w-16" : "h-9 w-9";
+  const text =
+    size === "sm" ? "text-[10px]" : size === "lg" ? "text-xl" : "text-[11px]";
 
   return (
-    <div ref={ref} className={`relative flex items-center justify-center ${className}`}>
+    <div
+      ref={ref}
+      className={`relative flex items-center justify-center ${className}`}
+    >
       {/* mini grid like anime.js logo - 3x3 dots behind */}
       <div className="pointer-events-none absolute inset-0 grid grid-cols-3 grid-rows-3 gap-1 opacity-30">
         {Array.from({ length: 9 }).map((_, i) => (
-          <div key={i} className="sp-dot h-1 w-1 place-self-center rounded-[1px] bg-[#ffd700]/40" />
+          <div
+            key={i}
+            className="sp-dot h-1 w-1 place-self-center rounded-[1px] bg-[#ffd700]/40"
+          />
         ))}
       </div>
-      <div className={`relative flex ${box} items-center justify-center rounded-xl bg-[#ffd700] text-black shadow-[0_0_20px_rgba(255,215,0,0.3)]`}>
-        <span className={`sp-letter inline-block font-black tracking-tight ${text}`}>A</span>
-        <span className={`sp-letter inline-block font-black tracking-tight ${text}`}>M</span>
+      <div
+        className={`relative flex ${box} items-center justify-center rounded-xl bg-[#ffd700] text-black shadow-[0_0_20px_rgba(255,215,0,0.3)]`}
+      >
+        <span
+          className={`sp-letter inline-block font-black tracking-tight ${text}`}
+        >
+          A
+        </span>
+        <span
+          className={`sp-letter inline-block font-black tracking-tight ${text}`}
+        >
+          M
+        </span>
       </div>
     </div>
   );

@@ -36,7 +36,10 @@ function ensureContext(): AudioContext | null {
   return context;
 }
 
-function createPanner(ctx: AudioContext, position: [number, number, number]): PannerNode {
+function createPanner(
+  ctx: AudioContext,
+  position: [number, number, number],
+): PannerNode {
   const panner = ctx.createPanner();
   panner.panningModel = "HRTF";
   panner.distanceModel = "linear";
@@ -53,11 +56,7 @@ export function setAudioListener(next: AudioListener | null) {
   listener = next;
 }
 
-export function playTone(
-  frequency = 520,
-  duration = 0.05,
-  gainValue = 0.03
-) {
+export function playTone(frequency = 520, duration = 0.05, gainValue = 0.03) {
   const ctx = ensureContext();
   if (!ctx) return;
 
@@ -69,7 +68,7 @@ export function playTone(
   oscillator.frequency.setValueAtTime(frequency, now);
   oscillator.frequency.exponentialRampToValueAtTime(
     Math.max(frequency * 0.8, 1),
-    now + duration
+    now + duration,
   );
 
   gain.gain.setValueAtTime(gainValue, now);
@@ -85,7 +84,7 @@ export function playPositionalTone(
   frequency = 520,
   duration = 0.05,
   gainValue = 0.03,
-  position: [number, number, number]
+  position: [number, number, number],
 ) {
   const ctx = ensureContext();
   if (!ctx) return;
@@ -103,7 +102,7 @@ export function playPositionalTone(
   oscillator.frequency.setValueAtTime(frequency, now);
   oscillator.frequency.exponentialRampToValueAtTime(
     Math.max(frequency * 0.82, 1),
-    now + duration
+    now + duration,
   );
 
   gain.gain.setValueAtTime(gainValue, now);

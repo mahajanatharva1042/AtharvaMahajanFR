@@ -30,8 +30,12 @@ export function AnimeGrid() {
     let lastY = -1;
 
     const onPointerMove = (e: PointerEvent) => {
-      lastX = ((e.clientX - grid.getBoundingClientRect().left) / grid.clientWidth) * cols;
-      lastY = ((e.clientY - grid.getBoundingClientRect().top) / grid.clientHeight) * rows;
+      lastX =
+        ((e.clientX - grid.getBoundingClientRect().left) / grid.clientWidth) *
+        cols;
+      lastY =
+        ((e.clientY - grid.getBoundingClientRect().top) / grid.clientHeight) *
+        rows;
       if (raf) return;
       raf = requestAnimationFrame(() => {
         raf = 0;

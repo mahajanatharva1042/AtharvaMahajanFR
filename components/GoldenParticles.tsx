@@ -24,7 +24,7 @@ export function GoldenParticles({ count = 32 }: { count?: number }) {
     if (!context) return;
 
     const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
+      "(prefers-reduced-motion: reduce)",
     ).matches;
 
     let rafId = 0;
@@ -74,7 +74,8 @@ export function GoldenParticles({ count = 32 }: { count?: number }) {
         else if (p.y > height + 10) p.y = -10;
 
         const alpha =
-          p.baseOpacity * (0.55 + 0.45 * Math.sin(time * p.twinkleSpeed + p.twinklePhase));
+          p.baseOpacity *
+          (0.55 + 0.45 * Math.sin(time * p.twinkleSpeed + p.twinklePhase));
 
         context.beginPath();
         context.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
@@ -86,7 +87,10 @@ export function GoldenParticles({ count = 32 }: { count?: number }) {
     };
 
     resize();
-    particles = Array.from({ length: reducedMotion ? Math.ceil(count / 2) : count }, spawn);
+    particles = Array.from(
+      { length: reducedMotion ? Math.ceil(count / 2) : count },
+      spawn,
+    );
 
     if (reducedMotion) {
       draw(0);

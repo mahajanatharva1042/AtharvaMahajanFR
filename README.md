@@ -15,12 +15,15 @@ This is the source for my personal portfolio: a Next.js 16 site with Framer Moti
 Public reference builds below — most client products stay private under NDA.
 
 ### [Checkerboard-Rendering](https://github.com/mahajanatharva1042/Checkerboard-Rendering)
+
 Native ASI graphics mod bringing PS4 Pro-style 2× MSAA temporal checkerboard reconstruction to Red Dead Redemption 2 on PC. C++20, Vulkan 1.3, DirectX 12, HLSL/GLSL compute.
 
 ### [Edge-Optimized POS Analytics](https://github.com/mahajanatharva1042/Edge-Optimized-POS-Analytics)
+
 KAN-gated edge–cloud architecture that routes retail analytics between a POS terminal's iGPU and cloud GPUs without touching checkout latency. PyTorch, pykan, ONNX Runtime, FastAPI, K3s.
 
 ### [PayNow](https://github.com/mahajanatharva1042/PayNow)
+
 A 50+ screen Flutter digital wallet and personal-finance demo running entirely on-device across all six Flutter platforms.
 
 ## Stack
@@ -36,4 +39,5 @@ All site content lives in [`lib/data.ts`](lib/data.ts). Education, certification
 - **Email:** [mahajanatharvafr@gmail.com](mailto:mahajanatharvafr@gmail.com)
 - **GitHub:** [@mahajanatharva1042](https://github.com/mahajanatharva1042)
 - **X:** [@MahajanAtharvFR](https://x.com/MahajanAtharvFR)
+
 # AtharvaMahajanFR
